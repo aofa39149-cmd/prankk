@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>تحذير</title>
+<style>
+body { font-family: Arial; text-align: center; background: black; color: red; padding-top: 80px; }
+h1 { font-size: 40px; }
+p { color: white; font-size: 22px; }
+.bar-bg { width: 80%; height: 30px; background: #333; margin: 30px auto; border-radius: 15px; overflow: hidden; }
+.bar { height: 100%; width: 0%; background: red; }
+#percent { color: white; font-size: 25px; }
+#msg { font-size: 35px; color: white; margin-top: 30px; }
+</style>
+</head>
+<body>
+<h1>⚠️ تم اختراق حسابك ⚠️</h1>
+<p>جاري سحب الصور والرسايل...</p>
+<div class="bar-bg"><div class="bar" id="bar"></div></div>
+<div id="percent">0%</div>
+<div id="msg"></div>
+
+<script>
+let i = 0;
+let x = setInterval(function() {
+  i++;
+  document.getElementById("bar").style.width = i + "%";
+  document.getElementById("percent").innerText = i + "%";
+  if (i >= 100) {
+    clearInterval(x);
+    document.getElementById("msg").innerText = "Loading...";
+    setTimeout(function() {
+      document.getElementById("msg").innerText = "😂 متخافش ده مقلب";
+      document.getElementById("msg").style.color = "#25D366";
+    }, 5000);
+  }
+}, 80);
+</script>
+</body>
+</html>
